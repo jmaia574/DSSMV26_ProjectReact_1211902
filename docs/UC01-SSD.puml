@@ -1,0 +1,32 @@
+@startuml
+title SSD - UC01: Create Planting
+actor User
+participant System
+
+User -> System : 1. Selects garden
+User -> System : 2. Requests creation of planting
+System --> User : 3. Requests crop identification
+
+loop While no crop is selected
+    User -> System : 4. Searches for crop
+    System --> User : 5. Displays list of matching crops
+    opt User selects a crop
+        User -> System : 6. Selects crop
+    end
+end
+
+System --> User : 7. Requests planting data
+User -> System : 8. Enters data and confirms creation
+System -> System : 9. Validates data
+
+alt Valid data
+    System -> System : 10. Attempts to register planting
+    alt Registration successful
+        System --> User : 11. Returns success
+    else Registration not confirmed
+        System --> User : Returns registration error
+    end
+else Invalid data
+    System --> User : Returns validation errors
+end
+@enduml

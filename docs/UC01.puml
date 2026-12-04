@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+actor User
+actor "Growstuff REST API" as API <<system>>
+rectangle "Domestic Garden Management" {
+    usecase "UC01 - Create Planting" as UC01
+}
+User -- UC01
+UC01 -- API
+@enduml
