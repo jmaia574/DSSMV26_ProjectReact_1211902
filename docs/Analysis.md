@@ -126,9 +126,8 @@ As estimativas de desenvolvimento fornecidas pela API serão apresentadas como v
 | Passo | Condição | Comportamento |
 |---|---|---|
 | 5.1 | Nenhuma cultura encontrada | O sistema apresenta uma lista vazia e permite refinar a pesquisa. Não se trata de um erro de validação. |
-| 9.1 | Dados inválidos ou incompletos | O sistema apresenta os erros de validação e permite corrigir os dados. |
-| 10.1 | Falha de comunicação ou de registo | O sistema informa o utilizador da falha, sem confirmar a criação. |
-| 10.2 | Credencial inválida ou revogada | O sistema informa o utilizador do problema de autenticação, sem confirmar a criação. |
+| 12 | Dados inválidos ou incompletos | O sistema apresenta os erros de validação e permite corrigir os dados. |
+| 13 | Falha de comunicação ou de registo | O sistema informa o utilizador do erro, sem confirmar a criação. |
 
 **Diagramas:** `UC01-CreatePlanting.puml` e `SSD-UC01-CreatePlanting.puml`.
 
@@ -159,7 +158,7 @@ As estimativas de desenvolvimento fornecidas pela API serão apresentadas como v
 **Alternative path**
 | Condição | Comportamento |
 |---|---|
-| Falha na receção | O sistema mostra uma mensagem de erro. |
+| 6. Falha na receção | O sistema mostra uma mensagem de erro. |
 | Nenhum grupo disponível | O sistema mostra uma lista vazia. |
 
 ### 2.8. UC03 — Read Planting Details
