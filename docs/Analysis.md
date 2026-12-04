@@ -1,7 +1,5 @@
 # DSSMV — ProjectReact | Gestão de hortas domésticas
 
-**Estado:** análise preliminar para o checkpoint de 4 de dezembro de 2026.
-
 ## 1. Contexto, problema e solução
 
 ### 1.1. Problema
@@ -12,15 +10,13 @@ A gestão de uma horta doméstica envolve diferentes culturas, quantidades de pl
 
 Desenvolver uma aplicação móvel que permita ao utilizador organizar as suas hortas e gerir grupos de cultivo associados a culturas existentes no catálogo da Growstuff. A aplicação permitirá criar, consultar, editar e eliminar grupos de cultivo, consultar informações e estimativas de desenvolvimento das culturas e, após validação da API, registar e consultar colheitas.
 
-A aplicação será desenvolvida em JavaScript com React Native, seguindo o padrão arquitetural Flux. A comunicação com o backend externo será realizada através da REST API da Growstuff, utilizando HTTPS e JSON:API. A implementação concreta do padrão Flux será definida posteriormente, tendo em consideração os exemplos de Context API fornecidos pelo docente.
+A aplicação será desenvolvida em JavaScript com React Native, seguindo o padrão arquitetural Flux. A comunicação com o backend externo será realizada através da REST API da Growstuff, utilizando HTTPS e JSON:API. A implementação do padrão arquitetural Flux será realizada através da Context API do React, recorrendo aos hooks useContext e useReducer, seguindo a abordagem apresentada no exemplo HooksToDos, disponibilizado na TP13.
 
 ### 1.3. Âmbito
 
-**V1 — Projeto académico:** consulta e seleção de hortas existentes; pesquisa e seleção de culturas; CRUD de grupos de cultivo; quantidade, data de plantação, observações, exposição solar e origem da plantação (os três últimos campos são opcionais); consulta de estimativas temporais; registo e consulta de colheitas sujeitos a validação técnica.
+**V1 — Projeto base:** consulta e seleção de hortas existentes; pesquisa e seleção de culturas; CRUD de grupos de cultivo; quantidade, data de plantação, observações, exposição solar e origem da plantação (os três últimos campos são opcionais); consulta de estimativas temporais; registo e consulta de colheitas sujeitos a validação técnica.
 
-**V2 — Extensões, se houver tempo:** tradução dos nomes das culturas e pesquisa em português (eventual segunda REST API); armazenamento local complementar para nome personalizado, altura, última rega e gestão individual de plantas; gestão completa de hortas, conforme o tempo disponível.
-
-**Evolução futura:** históricos de rega, altura e desenvolvimento, recomendações de cultivo, editor visual da horta e eventual backend próprio para sincronização entre dispositivos. A taxa de sobrevivência e a rega individual não integram o âmbito atual.
+**V2 — Extensões (se houver tempo):** tradução dos nomes das culturas e pesquisa em português (eventual segunda REST API); armazenamento local complementar para nome personalizado, altura, última rega e gestão individual de plantas; gestão completa de hortas, conforme o tempo disponível.
 
 ## 2. Análise
 
@@ -33,32 +29,46 @@ A aplicação será desenvolvida em JavaScript com React Native, seguindo o padr
 
 ### 2.2. Requisitos funcionais (RF)
 
-| ID | Requisito | Prioridade |
-|---|---|---|
-| RF01 | O sistema deve permitir pesquisar e selecionar culturas do catálogo da Growstuff. | Essencial |
-| RF02 | O sistema deve permitir consultar e selecionar as hortas existentes do utilizador. | Essencial |
-| RF03 | O sistema deve permitir criar um grupo de cultivo numa horta selecionada. | Essencial |
-| RF04 | O sistema deve permitir consultar os grupos de cultivo de uma horta e os seus detalhes. | Essencial |
-| RF05 | O sistema deve permitir editar os dados de um grupo de cultivo. | Essencial |
-| RF06 | O sistema deve permitir eliminar um grupo de cultivo. | Essencial |
-| RF07 | O sistema deve permitir consultar informações sobre uma cultura. | Recomendada |
-| RF08 | O sistema deve permitir registar uma colheita. | Recomendada; API por validar |
-| RF09 | O sistema deve permitir consultar colheitas. | Recomendada; API por validar |
-| RF10 | O sistema deve permitir consultar estimativas temporais de desenvolvimento disponibilizadas pela API, quando existentes. | Recomendada |
-| RF11 | O sistema deve permitir configurar e atualizar o API Token necessário às operações autenticadas. | Essencial; abordagem proposta |
+
+RF01 - O sistema deve permitir pesquisar e selecionar culturas do catálogo da Growstuff.
+
+RF02 - O sistema deve permitir consultar e selecionar as hortas existentes do utilizador.
+
+RF03 - O sistema deve permitir criar um grupo de cultivo numa horta selecionada. 
+
+RF04 - O sistema deve permitir consultar os grupos de cultivo de uma horta e os seus detalhes.
+
+RF05 - O sistema deve permitir editar os dados de um grupo de cultivo.
+
+RF06 - O sistema deve permitir eliminar um grupo de cultivo. 
+
+RF07 - O sistema deve permitir consultar informações sobre uma cultura.
+
+RF08 - O sistema deve permitir registar uma colheita.
+
+RF09 - O sistema deve permitir consultar colheitas.
+
+RF10 - O sistema deve permitir consultar estimativas temporais de desenvolvimento disponibilizadas pela API, quando existentes.
+
+RF11 - O sistema deve permitir configurar e atualizar o API Token necessário às operações autenticadas.
 
 ### 2.3. Requisitos não funcionais (RNF)
 
-| ID | Categoria | Requisito |
-|---|---|---|
-| RNF01 | Usability | A interface deve ser simples e intuitiva, com pesquisa de culturas, seleção a partir de uma lista e um seletor de quantidade com botões de incremento/decremento e introdução manual. |
-| RNF02 | Reliability | A aplicação deve tratar dados inválidos, erros de autenticação e falhas de comunicação, sem confirmar operações cujo sucesso não tenha sido confirmado. |
-| RNF03 | Performance | A definir; ainda não foram estabelecidas metas quantitativas. |
-| RNF04 | Supportability | O código deve ser organizado e as funcionalidades principais devem ser testadas. |
-| RNF05 | Design constraints | A aplicação deve seguir o padrão arquitetural Flux. |
-| RNF06 | Implementation constraints | A aplicação deve ser desenvolvida em JavaScript com React Native e explorar as quatro operações CRUD através de uma REST API. |
-| RNF07 | Interface constraints | A comunicação com a Growstuff deve respeitar HTTPS, os endpoints e a estrutura JSON:API documentados. |
-| RNF08 | Security | O API Token deve ser protegido, não devendo ser incluído no código-fonte, no repositório Git ou em registos de diagnóstico. O mecanismo de armazenamento seguro será definido no design. |
+RNF01 - A interface deve ser simples e intuitiva, com pesquisa de culturas, seleção a partir de uma lista e um seletor de quantidade com botões de incremento/decremento e introdução manual.
+
+RNF02 - A aplicação deve tratar dados inválidos, erros de autenticação e falhas de comunicação, sem confirmar operações cujo sucesso não tenha sido confirmado.
+
+RNF03 - A definir; ainda não foram estabelecidas metas quantitativas. 
+
+RNF04 - O código deve ser organizado e as funcionalidades principais devem ser testadas. 
+
+RNF05 - A aplicação deve seguir o padrão arquitetural Flux. 
+
+RNF06 - A aplicação deve ser desenvolvida em JavaScript com React Native e explorar as quatro operações CRUD através de uma REST API. 
+
+RNF07 - A comunicação com a Growstuff deve respeitar HTTPS, os endpoints e a estrutura JSON:API documentados. 
+
+RNF08 - O API Token deve ser protegido, não devendo ser incluído no código-fonte, no repositório Git ou em registos de diagnóstico. O mecanismo de armazenamento seguro será definido no design.
 
 ### 2.4. Regras de negócio (BR)
 
@@ -81,7 +91,9 @@ A aplicação será desenvolvida em JavaScript com React Native, seguindo o padr
 | Exposição solar | `sunniness` | Opcional |
 | Origem da plantação | `planted-from` | Opcional |
 
-A obrigatoriedade indicada corresponde à proposta da aplicação, não a uma verificação exaustiva das regras de validação da API. As opções aceites para `sunniness` e `planted-from` ainda precisam de ser verificadas. As estimativas de desenvolvimento são referências aproximadas e podem não refletir a idade de uma muda no momento da plantação.
+A obrigatoriedade dos campos foi definida de acordo com os requisitos da aplicação. Os valores aceites pela Growstuff para os atributos `sunniness` e `planted-from` serão confirmados antes da implementação.
+
+As estimativas de desenvolvimento fornecidas pela API serão apresentadas como valores de referência, uma vez que o desenvolvimento de uma planta depende de vários fatores, incluindo as condições de cultivo e a origem da plantação.
 
 ### 2.6. UC01 — Create Planting
 
@@ -113,12 +125,45 @@ A obrigatoriedade indicada corresponde à proposta da aplicação, não a uma ve
 
 | Passo | Condição | Comportamento |
 |---|---|---|
-| 5a | Nenhuma cultura encontrada | O sistema apresenta uma lista vazia e permite refinar a pesquisa. Não se trata de um erro de validação. |
-| 9a | Dados inválidos ou incompletos | O sistema apresenta os erros de validação e permite corrigir os dados. |
-| 10a | Falha de comunicação ou de registo | O sistema informa o utilizador da falha, sem confirmar a criação. |
-| 10b | Credencial inválida ou revogada | O sistema informa o utilizador do problema de autenticação, sem confirmar a criação. |
+| 5º | Nenhuma cultura encontrada | O sistema apresenta uma lista vazia e permite refinar a pesquisa. Não se trata de um erro de validação. |
+| 9º | Dados inválidos ou incompletos | O sistema apresenta os erros de validação e permite corrigir os dados. |
+| 10º | Falha de comunicação ou de registo | O sistema informa o utilizador da falha, sem confirmar a criação. |
+| 10º | Credencial inválida ou revogada | O sistema informa o utilizador do problema de autenticação, sem confirmar a criação. |
 
 **Diagramas:** `UC01-CreatePlanting.puml` e `SSD-UC01-CreatePlanting.puml`.
+
+
+### 2.7. UC02 — List Plantings
+
+| Campo | Especificação |
+|---|---|
+| ID | UC02 |
+| Name | List Plantings |
+| Description | Mostrar a lista de grupos de cultivos pertencentes a uma horta específica. |
+| Primary actor | Utilizador |
+| Secondary actor | Growstuff REST API |
+| Pre-condition | O utilizador tem, pelo menos, uma horta disponível. |
+| Post-condition | Os grupos de cultivos são listados em correspondência com a horta e o filtro selecionados. |
+
+**Basic path**
+
+1. O utilizador seleciona uma horta.
+2. O sistema recebe os grupos de cultivos da horta.
+3. O sistema mostra a lista de grupos de cultivos.
+
+**Aditional path - Filtering**
+4. O utilizador seleciona um filtro.
+5. O sistema mostra os grupos correspondentes.
+
+**Alternative path**
+| Condição | Comportamento |
+|---|---|
+| Falha na receção | O sistema mostra uma mensagem de erro. |
+| Nenhum grupo disponível | O sistema mostra uma lista vazia. |
+
+### 2.8. UC03 — Read Planting Details
+### 2.9. UC04 — Update Planting
+### 2.10. UC05 — 	Delete Planting
 
 ## 3. Validação técnica da REST API
 
@@ -136,8 +181,8 @@ Testes manuais realizados através do Windows PowerShell 5.1, utilizando um API 
 
 As quatro operações CRUD foram validadas sobre `Planting`. O código HTTP do DELETE não foi observado diretamente. A resposta GET/PATCH apresentou relações com links, enquanto a resposta POST incluiu também identificadores em objetos `data`; esta diferença deverá ser considerada na implementação.
 
-## 4. Estado e próximos passos
+## 4. Próximos passos
 
-A análise é preliminar. A aplicação React Native ainda não está implementada; os protótipos apresentados são conceptuais. Falta consolidar os restantes casos de uso e SSDs, finalizar o modelo de domínio e definir o design de Flux a partir dos exemplos da cadeira (incluindo TP13), bem como validar a gestão de colheitas.
+Falta consolidar os restantes casos de uso e SSDs, finalizar o modelo de domínio e definir o design de Flux a partir dos exemplos disponíveis a partir do Moodle, bem como validar a gestão de colheitas.
 
 **Referências:** enunciado `ProjectReact.pdf`; exemplo de análise e design `TP_SchoolDoc.pdf`; documentação Swagger da Growstuff: https://www.growstuff.org/api-docs/index.html.
