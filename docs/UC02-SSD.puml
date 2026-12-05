@@ -1,0 +1,22 @@
+@startuml
+title SSD - UC02: Listar plantações
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Seleciona horta
+Sistema -> Sistema : Consulta plantações existentes através da API Growstuff
+alt Consulta bem-sucedida
+    Sistema --> Utilizador : Apresenta a lista de plantações
+
+    loop Enquanto que o utilizador muda o filtro
+        Utilizador -> Sistema : Seleciona o filtro
+        Sistema --> Utilizador : Apresenta plantações correspondentes
+    end
+else Consulta falhada
+    Sistema --> Utilizador : Informa sobre a falha na consulta
+end
+
+@enduml

@@ -70,14 +70,14 @@ RNF07 - A comunicação com a Growstuff deve respeitar HTTPS, os endpoints e a e
 
 RNF08 - O API Token deve ser protegido, não devendo ser incluído no código-fonte, no repositório Git ou em registos de diagnóstico. O mecanismo de armazenamento seguro será definido no design.
 
-### 2.4. Regras de negócio (BR)
+### 2.4. Regras de negócio (RN)
 
 | ID | Regra |
 |---|---|
-| BR01 | Cada grupo de cultivo deve estar associado a uma única cultura/variedade do catálogo. É permitido criar vários grupos da mesma cultura. |
-| BR02 | Cada grupo de cultivo deve pertencer a uma única horta. |
-| BR03 | A quantidade de plantas de um grupo deve ser um número inteiro estritamente positivo (regra proposta para a aplicação; a restrição do servidor não foi testada). |
-| BR04 | O utilizador apenas pode modificar ou eliminar recursos para os quais possui autorização. |
+| RN01 | Cada grupo de cultivo deve estar associado a uma única cultura/variedade do catálogo. É permitido criar vários grupos da mesma cultura. |
+| RN02 | Cada grupo de cultivo deve pertencer a uma única horta. |
+| RN03 | A quantidade de plantas de um grupo deve ser um número inteiro estritamente positivo ( N > 0), e terá um limite. |
+| RN04 | O utilizador apenas pode modificar ou eliminar recursos para os quais possui autorização. |
 
 ### 2.5. Dados de um grupo de cultivo
 
@@ -95,39 +95,40 @@ A obrigatoriedade dos campos foi definida de acordo com os requisitos da aplica�
 
 As estimativas de desenvolvimento fornecidas pela API serão apresentadas como valores de referência, uma vez que o desenvolvimento de uma planta depende de vários fatores, incluindo as condições de cultivo e a origem da plantação.
 
-### 2.6. UC01 — Create Planting
+### 2.6. UC01 — Registar plantação
 
 | Campo | Especificação |
 |---|---|
-| ID | UC01 |
-| Name | Create Planting |
-| Description | Adicionar um grupo de cultivo a uma horta do utilizador. |
-| Primary actor | Utilizador |
-| Secondary actor | Growstuff REST API |
-| Pre-condition | O utilizador tem um API Token configurado e pelo menos uma horta disponível. |
-| Post-condition (sucesso) | Um novo grupo de cultivo encontra-se registado na horta selecionada. |
+| Descrição| Adicionar uma plantação a uma horta do utilizador. |
+| Ator principal | Utilizador |
+| Ator secundário | Growstuff REST API |
+| Pré-condição| O utilizador tem um API Token configurado e, pelo menos, uma horta disponível. |
+| Pós-condição | Uma nova plantação encontra-se registada na horta selecionada. |
 
-**Basic path**
+**Fluxo principal**
 
 1. O utilizador seleciona uma horta.
-2. O utilizador solicita a criação de um grupo de cultivo.
+2. O utilizador solicita o registo de uma plantação.
 3. O sistema solicita a identificação da cultura.
 4. O utilizador pesquisa uma cultura.
-5. O sistema apresenta uma lista das culturas correspondentes à pesquisa.
-6. O utilizador seleciona a cultura pretendida (pode repetir a pesquisa antes de selecionar).
-7. O sistema solicita os dados do grupo de cultivo.
-8. O utilizador introduz os dados e confirma a criação.
-9. O sistema valida os dados.
-10. O sistema tenta registar o grupo de cultivo através da REST API.
-11. O sistema informa o utilizador de que o grupo foi criado com sucesso.
+5. O sistema apresenta uma lista das culturas correspondentes à pesquisa, obtidas através da API da Growstuff.
+6. O utilizador seleciona a cultura pretendida.
+7. O sistema solicita os dados da plantação.
+8. O utilizador introduz ou altera os dados.
+9. O sistema atualiza a disponibilidade da ação de confirmação de acordo com a validade dos dados.
+10. O utilizador confirma a criação da plantação.
+11. O sistema tenta registar o grupo de cultivo através da API da Growstuff.
+12. O sistema informa o utilizador de que o grupo foi criado com sucesso.
 
-**Alternative paths**
+**Fluxo alternativo**
 
-| Passo | Condição | Comportamento |
-|---|---|---|
-| 5.1 | Nenhuma cultura encontrada | O sistema apresenta uma lista vazia e permite refinar a pesquisa. Não se trata de um erro de validação. |
-| 12 | Dados inválidos ou incompletos | O sistema apresenta os erros de validação e permite corrigir os dados. |
-| 13 | Falha de comunicação ou de registo | O sistema informa o utilizador do erro, sem confirmar a criação. |
+13. Falha no registo da plantação: o sistema informa o utilizador de que não foi possível confirmar a criação do grupo.
+
+**Observações**
+
+Quando nenhuma cultura é encontrada, o sistema apresenta uma lista vazia e permite repetir a pesquisa. Uma pesquisa sem resultados não se trata de um erro.
+
+A introdução e submissão de dados inválidos não será possível porque a interface gráfica irá previnir isso a partir de restrições. Apesar disto, os dados terão de ser validados antes de os enviar à API.
 
 **Diagramas:** `UC01-CreatePlanting.puml` e `SSD-UC01-CreatePlanting.puml`.
 

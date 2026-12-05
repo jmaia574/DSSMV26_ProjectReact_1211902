@@ -1,0 +1,34 @@
+@startuml
+title SSD - UC03: Consultar detalhes de uma plantação
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Seleciona plantação
+Sistema -> Sistema : Obtém detalhes do grupo\natravés da API da Growstuff
+
+alt Consulta bem-sucedida
+
+    Sistema --> Utilizador : Apresenta detalhes e progresso temporal
+
+    opt Utilizador solicita informação adicional
+
+        Utilizador -> Sistema : Solicita informação adicional
+
+        Sistema -> Sistema : Obtém informação através da API\n da Growstuff, caso ainda não\n disponha dela
+
+        alt Informação obtida com sucesso
+            Sistema --> Utilizador : Apresenta informação adicional\ne comparação temporal
+        else Falha na obtenção da informação
+            Sistema --> Utilizador : Informa sobre a falha,\nmantendo os detalhes do grupo
+        end
+
+    end
+
+else Falha na consulta
+    Sistema --> Utilizador : Informa sobre a falha na consulta
+end
+
+@enduml
