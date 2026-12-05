@@ -70,6 +70,8 @@ RNF07 - A comunicação com a Growstuff deve respeitar HTTPS, os endpoints e a e
 
 RNF08 - O API Token deve ser protegido, não devendo ser incluído no código-fonte, no repositório Git ou em registos de diagnóstico. O mecanismo de armazenamento seguro será definido no design.
 
+RNF09 - A aplicação deve prevenir a introdução e submissão de dados inválidos.
+
 ### 2.4. Regras de negócio (RN)
 
 | ID | Regra |
