@@ -8,17 +8,29 @@ A gestão de uma horta doméstica envolve diferentes culturas, quantidades de pl
 
 ### 1.2. Solução proposta
 
-Desenvolver uma aplicação móvel que permita ao utilizador organizar as suas hortas e gerir plantações associadas a culturas existentes no catálogo da Growstuff. A aplicação permitirá criar, consultar, editar e eliminar plantações, consultar informações e estimativas de desenvolvimento das culturas e, após validação da API, registar e consultar colheitas.
+Desenvolver uma aplicação móvel que permita ao utilizador organizar as suas hortas e gerir plantações associadas a culturas existentes no catálogo da Growstuff. A aplicação permitirá registar, consultar, editar e eliminar plantações e colheitas, acompanhar o progresso temporal das plantações, consultar informações adicionais sobre as culturas e apresentar estatísticas de produção e comparações entre estimativas de desenvolvimento e acontecimentos reais registados.
 
 A aplicação será desenvolvida em JavaScript com React Native, seguindo o padrão arquitetural Flux. A comunicação com o backend externo será realizada através da REST API da Growstuff, utilizando HTTPS e JSON:API. A implementação do padrão arquitetural Flux será realizada através da Context API do React, recorrendo aos hooks useContext e useReducer, seguindo a abordagem apresentada no exemplo HooksToDos, disponibilizado na TP13.
 
 ### 1.3. Âmbito
 
-**V1 — Projeto base:** consulta e seleção de hortas existentes; pesquisa e seleção de culturas; CRUD de plantação; quantidade, data de plantação, observações, exposição solar e origem da plantação (os três últimos campos são opcionais); consulta de estimativas temporais; registo e consulta de colheitas sujeitos a validação técnica.
+**V1 — Projeto base:** consulta e seleção de hortas existentes; pesquisa e seleção de culturas; CRUD de plantações e colheitas; consulta de informação adicional sobre as culturas; acompanhamento do progresso temporal das plantações; comparação entre estimativas e acontecimentos reais; consulta do histórico e das estatísticas de produção; apresentação gráfica dos dados de colheitas; consulta de uma síntese da atividade de cada horta.
 
 **V2 — Extensões (se houver tempo):** integração de uma segunda REST API, através do serviço RestDB, para permitir a persistência de informação complementar, nomeadamente nomes personalizados de plantações, registos de regas, medições de altura, gestão individual de plantas e históricos de desenvolvimento. A integração encontra-se sujeita a validação técnica.
 
-V3 — Desenvolvimento futuro: tradução do catálogo de culturas e pesquisa em português, representação gráfica da disposição física da horta, gestão de vasos e canteiros e recomendações personalizadas de cultivo.
+**V3 — Desenvolvimento futuro:** tradução do catálogo de culturas e pesquisa em português, representação gráfica da disposição física da horta, gestão de vasos e canteiros e recomendações personalizadas de cultivo.
+
+### 1.4. Glossário
+
+| Termo | Equivalente na Growstuff | Definição |
+|---|---|---|
+| Horta | Garden | Espaço destinado ao cultivo de plantas, como um jardim, uma varanda ou um conjunto de vasos. |
+| Cultura | Crop | Produto do cultivo da terra. |
+| Plantação | Planting | Conjunto de vegetais plantados num terreno.|
+| Colheita | Harvest | Registo da produção obtida de uma plantação numa determinada data. |
+| Produção acumulada | — | Soma dos pesos de todas as colheitas associadas a uma plantação. |
+| Progresso temporal | — | Proporção do tempo decorrido relativamente à duração estimada de uma plantação. |
+
 
 ## 2. Análise
 
@@ -45,7 +57,15 @@ V3 — Desenvolvimento futuro: tradução do catálogo de culturas e pesquisa em
 | RF09 | O sistema deve permitir consultar colheitas.                                                                                                         |
 | RF10 | O sistema deve permitir consultar estimativas temporais de desenvolvimento disponibilizadas pela API, quando existentes.                                                                                                                                                     |
 | RF11 | O sistema deve permitir configurar e atualizar o API Token necessário às operações autenticadas.                                                                                                                                                     |
-
+| RF12 | O sistema deve permitir filtrar as plantações de uma horta pelo seu estado. |
+| RF13 | O sistema deve permitir consultar o progresso temporal de uma plantação. |
+| RF14 | O sistema deve permitir comparar as estimativas de desenvolvimento com as datas dos acontecimentos reais registados. |
+| RF15 | O sistema deve permitir consultar estatísticas de produção de uma plantação. |
+| RF16 | O sistema deve permitir visualizar graficamente a produção individual e acumulada das colheitas. |
+| RF17 | O sistema deve permitir editar uma colheita. |
+| RF18 | O sistema deve permitir eliminar uma colheita. |
+| RF19 | O sistema deve permitir indicar a conclusão de uma plantação. |
+| RF20 | O sistema deve permitir consultar uma síntese das plantações e da produção de uma horta. |
 
 ### 2.3. Requisitos não funcionais (RNF)
 
@@ -77,7 +97,7 @@ V3 — Desenvolvimento futuro: tradução do catálogo de culturas e pesquisa em
 | RN09 | A conclusão de uma plantação deve ser indicada pelo utilizador. |
 | RN10 | O peso de uma colheita deve ser estritamente positivo. |
 | RN11 | Uma colheita deve estar associada a uma plantação e a sua data não pode anteceder a data de plantação. |
-
+| RN12 | Quando não existirem dados suficientes para apresentar uma estimativa de desenvolvimento, esta deve ser apresentada como indisponível. |
 
 ### 2.5. Dados de uma plantação
 
@@ -96,6 +116,8 @@ A obrigatoriedade dos campos foi definida de acordo com os requisitos da aplica�
 As estimativas de desenvolvimento fornecidas pela API serão apresentadas como valores de referência, uma vez que o desenvolvimento de uma planta depende de vários fatores, incluindo as condições de cultivo e a origem da plantação.
 
 ### 2.6. UC01 — Registar plantação
+
+![SSD do UC01](diagramas/svg/UC01-SSD.svg)
 
 | Campo | Especificação |
 |---|---|
@@ -128,12 +150,14 @@ As estimativas de desenvolvimento fornecidas pela API serão apresentadas como v
 
 Quando nenhuma cultura é encontrada, o sistema apresenta uma lista vazia e permite repetir a pesquisa. Uma pesquisa sem resultados não constitui um erro.
 
-A introdução e submissão de dados inválidos não será possível porque a interface gráfica irá prevenir isso a partir de restrições. Apesar disto, os dados terão de ser validados antes de os enviar à API.
+A interface gráfica deverá prevenir a introdução e submissão de dados inválidos através de restrições nos campos de entrada. Independentemente dessas restrições, os dados deverão ser validados antes de serem enviados à API.
 
 **Diagramas:** `UC01-CreatePlanting.puml` e `SSD-UC01-CreatePlanting.puml`.
 
 
 ### 2.7. UC02 — Listar plantações
+
+![SSD do UC02](diagramas/svg/UC02-SSD.svg)
 
 | Campo | Especificação |
 |---|---|
@@ -154,17 +178,28 @@ A introdução e submissão de dados inválidos não será possível porque a in
 4. O utilizador seleciona um filtro.
 5. O sistema mostra as plantações correspondentes.
 
-**Fluxo secundário**
+**Fluxo opcional**
 
-6. Falha na receção: o sistema mostra uma mensagem de erro.
-Nenhuma plantação disponívelO sistema mostra uma lista vazia.
+4. O utilizador seleciona um filtro.
+5. O sistema apresenta as plantações correspondentes.
+
+**Fluxo alternativo**
+
+6. Falha na obtenção das plantações: o sistema informa o utilizador de que não foi possível obter os dados.
 
 **Observações**
 
-Em caso de nenhuma plantação estiver disponível, o sistema apresenta uma lista vazia, que não constitui um erro.
+Os filtros disponíveis são Todos, Ativos e Terminados, sendo Todos o filtro predefinido.
+
+O utilizador pode alterar o filtro repetidamente.
+
+Quando não existirem plantações correspondentes à horta e ao filtro selecionados, o sistema apresenta uma lista vazia. Esta situação não constitui um erro.
 
 
 ### 2.8. UC03 — Consultar detalhes de uma plantação
+
+![SSD do UC03](diagramas/svg/UC03-SSD.svg)
+
 ### 2.9. UC04 — Editar plantação
 ### 2.10. UC05 — Eliminar plantação
 ### 2.11. UC06 — Registar colheita
@@ -180,13 +215,24 @@ Testes manuais realizados através do Windows PowerShell 5.1, utilizando um API 
 |---|---|
 | GET `/api/v1/crops/search?term=tomato` | Catálogo consultado com sucesso. |
 | POST `/api/v1/gardens` | Horta de teste criada com sucesso; autenticação de escrita validada. |
-| POST `/api/v1/plantings` | Plantação de cinco tomateiros Cherry criado com sucesso. |
-| GET `/api/v1/plantings/{id}` | PLantação consultada após criação. |
-| PATCH `/api/v1/plantings/{id}` | Quantidade alterada de cinco para sete. |
-| DELETE `/api/v1/plantings/{id}` | Eliminação confirmada por GET posterior que devolveu HTTP 404. |
-| Colheitas | Operações ainda por testar. |
+| POST `/api/v1/plantings` | Plantação de cinco tomateiros Cherry criada com sucesso. |
+| GET `/api/v1/plantings/{id}` | Plantação consultada após criação. |
+| PATCH `/api/v1/plantings/{id}` | Quantidade alterada de cinco para sete plantas. |
+| DELETE `/api/v1/plantings/{id}` | Eliminação validada através dos códigos HTTP 204 e 404 em pedidos de teste. |
+| POST `/api/v1/harvests` | Duas colheitas associadas a uma plantação registadas com sucesso. |
+| GET `/api/v1/harvests?filter[planting_id]={id}` | Colheitas de uma plantação consultadas com sucesso. |
+| PATCH `/api/v1/harvests/{id}` | Peso e data de uma colheita alterados com sucesso. |
+| DELETE `/api/v1/harvests/{id}` | Eliminação individual observada através da atualização dos dados da plantação. |
+| Normalização do peso | O atributo `si-weight` devolve o peso em quilogramas sob a forma de um valor numérico. |
+| Produção acumulada | Soma dos pesos das colheitas validada através do PowerShell. |
+| Atualização das datas de colheita | Atualização automática das datas da primeira e última colheitas após registo, edição e eliminação. |
+| Eliminação em cascata | A eliminação de uma plantação eliminou automaticamente as duas colheitas associadas. |
 
-As quatro operações CRUD foram validadas sobre `Planting`. O código HTTP do DELETE não foi observado diretamente. A resposta GET/PATCH apresentou relações com links, enquanto a resposta POST incluiu também identificadores em objetos `data`; esta diferença deverá ser considerada na implementação.
+Os testes realizados demonstraram o suporte das operações CRUD sobre os recursos `Planting` e `Harvest`.
+
+Foi também validada a eliminação em cascata das colheitas associadas a uma plantação e a atualização automática das datas da primeira e última colheitas.
+
+As respostas aos pedidos GET e PATCH apresentaram relações com ligações para os recursos associados, enquanto as respostas aos pedidos POST incluíram também identificadores em objetos `data` e, em determinados casos, recursos associados no array `included`. Estas diferenças deverão ser consideradas na implementação.
 
 ## 4. Próximos passos
 

@@ -7,7 +7,7 @@ participant Sistema
 autonumber "<b>0'.'</b>"
 
 Utilizador -> Sistema : Seleciona horta
-Sistema -> Sistema : Consulta plantações existentes através da API Growstuff
+Sistema -> Sistema : Consulta plantações existentes\n através da API da Growstuff
 alt Consulta bem-sucedida
     Sistema --> Utilizador : Apresenta a lista de plantações
 
