@@ -1,0 +1,74 @@
+@startuml
+title Diagrama global de casos de uso
+
+left to right direction
+
+actor Utilizador as U
+actor "Growstuff REST API" as API
+
+rectangle "Sistema de gestão de hortas" {
+
+    package "Configuração" {
+        usecase "UC10 - Configurar\ncredenciais de acesso" as UC10
+    }
+
+    package "Gestão de hortas" {
+        usecase "UC11 - Consultar\ne selecionar horta" as UC11
+        usecase "UC13 - Registar horta" as UC13
+        usecase "UC14 - Editar horta" as UC14
+        usecase "UC15 - Eliminar horta" as UC15
+    }
+
+    package "Gestão de plantações" {
+        usecase "UC01 - Registar plantação" as UC01
+        usecase "UC02 - Listar plantações" as UC02
+        usecase "UC03 - Consultar detalhes\nde uma plantação" as UC03
+        usecase "UC04 - Editar plantação" as UC04
+        usecase "UC05 - Eliminar plantação" as UC05
+    }
+
+    package "Gestão de colheitas" {
+        usecase "UC06 - Registar colheita" as UC06
+        usecase "UC07 - Consultar histórico\ne estatísticas de colheitas" as UC07
+        usecase "UC08 - Editar colheita" as UC08
+        usecase "UC09 - Eliminar colheita" as UC09
+    }
+
+    package "Síntese da atividade" {
+        usecase "UC12 - Consultar síntese\nda atividade da horta" as UC12
+    }
+}
+
+U -- UC01
+U -- UC02
+U -- UC03
+U -- UC04
+U -- UC05
+U -- UC06
+U -- UC07
+U -- UC08
+U -- UC09
+U -- UC10
+U -- UC11
+U -- UC12
+U -- UC13
+U -- UC14
+U -- UC15
+
+UC01 -- API
+UC02 -- API
+UC03 -- API
+UC04 -- API
+UC05 -- API
+UC06 -- API
+UC07 -- API
+UC08 -- API
+UC09 -- API
+UC10 -- API
+UC11 -- API
+UC12 -- API
+UC13 -- API
+UC14 -- API
+UC15 -- API
+
+@enduml

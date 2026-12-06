@@ -109,8 +109,36 @@ A aplicação será desenvolvida em JavaScript com React Native, seguindo o padr
 | RN17 | A eliminação de uma horta implica a eliminação de todas as plantações e respetivas colheitas. |
 
 
+### 2.5. Modelo de domínio
 
-## 3. Casos de uso (UC)
+O modelo de domínio representa os principais conceitos do problema, os seus atributos e as respetivas associações.
+
+![Modelo de domínio](../diagramas/svg/DM.svg)
+
+#### 2.5.1. Tipos enumerados
+
+Devido ao JavaScript não suportar o tipo de variável "*Enumeration*", foi solucionada a opção de criação de classes para contornar esta limitação.
+
+
+| Tipo enumerado | Valores possíveis |
+|---|---|
+| `EstadoPlantacao` | Planeada, Em cultivo, Terminada com sucesso, Terminada sem sucesso |
+| `ResultadoConclusao` | Sucesso, Sem sucesso |
+| `ExposicaoSolar` | Sol, Meia-sombra, Sombra |
+| `OrigemPlantacao` | Semente, Muda, Estaca, Espontânea, Divisão de raiz, Estolho, Bulbo, Raiz/Tubérculo, Raiz nua, Planta desenvolvida, Enxertia, Mergulhia |
+
+O estado da plantação é um atributo derivado, determinado a partir da data de plantação, da data atual, da data de conclusão e do resultado da conclusão.
+
+As estatísticas de produção e os indicadores temporais são calculados a partir da informação existente, não sendo necessário armazenar permanentemente os seus valores.
+
+A multiplicidade `[0..1]` representa um atributo opcional.
+
+## 3. Casos de Uso (UC)
+
+O diagrama seguinte apresenta os casos de uso da aplicação,
+organizados de acordo com as suas áreas funcionais.
+
+![Diagrama global de casos de uso](../diagramas/svg/UCD.svg)
 
 ### 3.1. UC01 — Registar plantação
 

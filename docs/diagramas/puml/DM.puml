@@ -1,0 +1,53 @@
+@startuml
+title Modelo de domínio
+
+hide methods
+hide circle
+
+skinparam classAttributeIconSize 0
+
+class Membro {
+    id : String
+    nomeUtilizador : String
+}
+
+class Horta {
+    id : String
+    nome : String
+}
+
+class "Plantação" as Plantacao {
+    id : String
+    quantidade : Integer
+    dataPlantacao : Date
+    observacoes : String [0..1]
+    exposicaoSolar : ExposicaoSolar [0..1]
+    origemPlantacao : OrigemPlantacao [0..1]
+    dataConclusao : Date [0..1]
+    resultadoConclusao : ResultadoConclusao [0..1]
+    /estado : EstadoPlantacao
+}
+
+class Cultura {
+    id : String
+    nome : String
+    duracaoMediana : Integer [0..1]
+    diasMedianosAtePrimeiraColheita : Integer [0..1]
+    diasMedianosAteUltimaColheita : Integer [0..1]
+    perene : Boolean [0..1]
+    urlWikipedia : String [0..1]
+}
+
+class Colheita {
+    id : String
+    pesoKg : Decimal [0..1]
+    dataColheita : Date
+    observacoes : String [0..1]
+}
+
+Membro "1" -- "0..*" Horta : possui
+Horta "1" -- "0..*" Plantacao : contém
+Plantacao "0..*" -- "1" Cultura : corresponde a
+Plantacao "1" -- "0..*" Colheita : origina
+
+@enduml
