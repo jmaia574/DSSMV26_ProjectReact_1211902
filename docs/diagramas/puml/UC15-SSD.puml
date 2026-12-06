@@ -1,0 +1,36 @@
+@startuml
+title SSD - UC15: Eliminar horta
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita eliminação da horta
+
+Sistema --> Utilizador : Solicita confirmação e informa\nsobre a eliminação das plantações\ne respetivas colheitas
+
+alt Utilizador confirma
+
+    Utilizador -> Sistema : Confirma eliminação
+
+    Sistema -> Sistema : Tenta eliminar a horta\natravés da API da Growstuff
+
+    alt Eliminação bem-sucedida
+
+        Sistema --> Utilizador : Informa sobre o sucesso\ne apresenta lista atualizada de hortas
+
+    else Eliminação não confirmada
+
+        Sistema --> Utilizador : Informa sobre a falha na eliminação
+
+    end
+
+else Utilizador cancela
+
+    Utilizador -> Sistema : Cancela eliminação
+    Sistema --> Utilizador : Mantém informação anterior
+
+end
+
+@enduml

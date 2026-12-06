@@ -1,0 +1,27 @@
+@startuml
+title SSD - UC08: Editar colheita
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita edição da colheita
+Sistema --> Utilizador : Apresenta dados atuais da colheita
+
+loop Enquanto o utilizador altera os dados
+    Utilizador -> Sistema : Altera dados
+    Sistema --> Utilizador : Atualiza disponibilidade da confirmação
+end
+
+Utilizador -> Sistema : Confirma alterações
+
+Sistema -> Sistema : Tenta atualizar a colheita\natravés da API da Growstuff
+
+alt Atualização bem-sucedida
+    Sistema --> Utilizador : Informa sobre o sucesso\ne apresenta informação atualizada
+else Atualização não confirmada
+    Sistema --> Utilizador : Informa sobre a falha na atualização
+end
+
+@enduml

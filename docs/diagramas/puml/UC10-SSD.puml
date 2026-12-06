@@ -1,0 +1,52 @@
+@startuml
+title SSD - UC10: Configurar credenciais de acesso
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Acede à configuração das credenciais
+Sistema --> Utilizador : Apresenta formulário de configuração
+
+alt Configurar ou alterar credenciais
+
+    loop Enquanto o utilizador altera os dados
+        Utilizador -> Sistema : Introduz ou altera dados
+        Sistema --> Utilizador : Atualiza disponibilidade da confirmação
+    end
+
+    Utilizador -> Sistema : Confirma configuração
+
+    Sistema -> Sistema : Tenta identificar o membro\natravés da API da Growstuff
+
+    alt Membro encontrado
+
+        Sistema -> Sistema : Tenta guardar a configuração\nde forma segura e persistente
+
+        alt Armazenamento bem-sucedido
+            Sistema --> Utilizador : Informa sobre o sucesso
+        else Falha no armazenamento
+            Sistema --> Utilizador : Informa sobre a falha no armazenamento
+        end
+
+    else Membro inexistente
+        Sistema --> Utilizador : Informa que o membro não foi encontrado
+    else Falha na consulta
+        Sistema --> Utilizador : Informa sobre a falha na consulta
+    end
+
+else Remover token existente
+
+    Utilizador -> Sistema : Solicita remoção do API Token
+    Sistema -> Sistema : Tenta remover o token guardado
+
+    alt Remoção bem-sucedida
+        Sistema --> Utilizador : Informa sobre o sucesso
+    else Falha na remoção
+        Sistema --> Utilizador : Informa sobre a falha na remoção
+    end
+
+end
+
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title SSD - UC14: Editar horta
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita edição da horta
+Sistema --> Utilizador : Apresenta o nome atual da horta
+
+loop Enquanto o utilizador altera o nome
+
+    Utilizador -> Sistema : Altera o nome
+    Sistema --> Utilizador : Atualiza disponibilidade da confirmação
+
+end
+
+Utilizador -> Sistema : Confirma alterações
+
+Sistema -> Sistema : Tenta atualizar o nome da horta\natravés da API da Growstuff
+
+alt Atualização bem-sucedida
+
+    Sistema --> Utilizador : Informa sobre o sucesso\ne apresenta informação atualizada
+
+else Atualização não confirmada
+
+    Sistema --> Utilizador : Informa sobre a falha na atualização
+
+end
+
+@enduml

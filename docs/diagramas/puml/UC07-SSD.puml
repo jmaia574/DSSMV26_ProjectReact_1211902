@@ -1,0 +1,30 @@
+@startuml
+title SSD - UC07: Consultar histórico e estatísticas de colheitas
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita consulta do histórico de colheitas
+
+Sistema -> Sistema : Obtém colheitas associadas à plantação\natravés da API da Growstuff
+
+alt Consulta bem-sucedida
+
+    Sistema --> Utilizador : Apresenta histórico, estatísticas\ne representação gráfica, quando disponíveis
+
+    loop Enquanto existirem dados suficientes\ne o utilizador alternar entre gráficos
+
+        Utilizador -> Sistema : Seleciona representação gráfica
+        Sistema --> Utilizador : Apresenta representação selecionada
+
+    end
+
+else Falha na consulta
+
+    Sistema --> Utilizador : Informa sobre a falha na obtenção das colheitas
+
+end
+
+@enduml

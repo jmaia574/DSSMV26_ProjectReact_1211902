@@ -1,0 +1,27 @@
+@startuml
+title SSD - UC04: Editar plantação
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita edição da plantação
+Sistema --> Utilizador : Apresenta dados atuais
+
+loop Enquanto o utilizador altera os dados
+    Utilizador -> Sistema : Altera dados
+    Sistema --> Utilizador : Atualiza disponibilidade da confirmação
+end
+
+Utilizador -> Sistema : Confirma alterações
+
+Sistema -> Sistema : Tenta atualizar a plantação\natravés da API da Growstuff
+
+alt Atualização bem-sucedida
+    Sistema --> Utilizador : Informa sobre o sucesso
+else Atualização não confirmada
+    Sistema --> Utilizador : Informa sobre a falha na atualização
+end
+
+@enduml

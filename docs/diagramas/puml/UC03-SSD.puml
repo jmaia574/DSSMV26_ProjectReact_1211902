@@ -7,7 +7,7 @@ participant Sistema
 autonumber "<b>0'.'</b>"
 
 Utilizador -> Sistema : Seleciona plantação
-Sistema -> Sistema : Obtém detalhes do grupo\natravés da API da Growstuff
+Sistema -> Sistema : Obtém detalhes da plantação\natravés da API da Growstuff
 
 alt Consulta bem-sucedida
 
@@ -17,12 +17,12 @@ alt Consulta bem-sucedida
 
         Utilizador -> Sistema : Solicita informação adicional
 
-        Sistema -> Sistema : Obtém informação através da API\n da Growstuff, caso ainda não\n disponha dela
+        Sistema -> Sistema : Obtém informação através da\n API da Growstuff, caso\n ainda não disponha dela
 
         alt Informação obtida com sucesso
             Sistema --> Utilizador : Apresenta informação adicional\ne comparação temporal
         else Falha na obtenção da informação
-            Sistema --> Utilizador : Informa sobre a falha,\nmantendo os detalhes do grupo
+            Sistema --> Utilizador : Informa sobre a falha,\nmantendo os detalhes da plantação
         end
 
     end

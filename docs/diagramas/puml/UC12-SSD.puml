@@ -1,0 +1,45 @@
+@startuml
+title SSD - UC12: Consultar síntese da atividade da horta
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita consulta da síntese da horta
+
+Sistema -> Sistema : Obtém plantações da horta\natravés da API da Growstuff,\nse necessário
+
+alt Plantações obtidas com sucesso
+
+    opt Existem plantações
+        Sistema -> Sistema : Obtém colheitas das plantações\natravés da API da Growstuff,\nse necessário
+    end
+
+    alt Colheitas disponíveis ou horta vazia
+
+        Sistema -> Sistema : Calcula indicadores de atividade\ne estatísticas de produção
+
+        Sistema --> Utilizador : Apresenta síntese da horta
+
+    else Falha na obtenção das colheitas
+
+        Sistema --> Utilizador : Apresenta informação das plantações\ne informa sobre a indisponibilidade\ndas estatísticas de produção
+
+    end
+
+    loop Enquanto o utilizador consulta a síntese
+
+        Utilizador -> Sistema : Seleciona indicador ou solicita\ninformação adicional
+
+        Sistema --> Utilizador : Apresenta informação disponível\nou lista de plantações filtrada
+
+    end
+
+else Falha na obtenção das plantações
+
+    Sistema --> Utilizador : Informa sobre a falha na consulta
+
+end
+
+@enduml

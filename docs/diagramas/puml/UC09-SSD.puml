@@ -1,0 +1,31 @@
+@startuml
+title SSD - UC09: Eliminar colheita
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita eliminação da colheita
+Sistema --> Utilizador : Solicita confirmação da eliminação
+
+alt Utilizador confirma
+
+    Utilizador -> Sistema : Confirma eliminação
+
+    Sistema -> Sistema : Tenta eliminar a colheita\natravés da API da Growstuff
+
+    alt Eliminação bem-sucedida
+        Sistema --> Utilizador : Informa sobre o sucesso\ne apresenta informação atualizada
+    else Eliminação não confirmada
+        Sistema --> Utilizador : Informa sobre a falha na eliminação
+    end
+
+else Utilizador cancela
+
+    Utilizador -> Sistema : Cancela eliminação
+    Sistema --> Utilizador : Mantém o histórico de colheitas
+
+end
+
+@enduml

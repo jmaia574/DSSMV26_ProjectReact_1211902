@@ -1,0 +1,31 @@
+@startuml
+title SSD - UC11: Consultar e selecionar horta
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita consulta das hortas
+
+Sistema -> Sistema : Obtém hortas associadas ao membro\natravés da API da Growstuff
+
+alt Consulta bem-sucedida e hortas disponíveis
+
+    Sistema --> Utilizador : Apresenta a lista de hortas
+
+    Utilizador -> Sistema : Seleciona horta
+
+    Sistema --> Utilizador : Apresenta a lista de plantações\n da horta selecionada
+
+else Nenhuma horta disponível
+
+    Sistema --> Utilizador : Informa sobre a inexistência de hortas
+
+else Falha na consulta
+
+    Sistema --> Utilizador : Informa sobre a falha na consulta
+
+end
+
+@enduml

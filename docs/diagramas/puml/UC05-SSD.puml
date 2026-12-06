@@ -1,0 +1,32 @@
+@startuml
+title SSD - UC05: Eliminar plantação
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita eliminação da plantação
+
+Sistema --> Utilizador : Solicita confirmação e informa\nsobre a eliminação das colheitas associadas
+
+alt Utilizador confirma
+
+    Utilizador -> Sistema : Confirma eliminação
+
+    Sistema -> Sistema : Tenta eliminar a plantação\natravés da API da Growstuff
+
+    alt Eliminação bem-sucedida
+        Sistema --> Utilizador : Informa sobre o sucesso\ne apresenta lista atualizada
+    else Eliminação não confirmada
+        Sistema --> Utilizador : Informa sobre a falha na eliminação
+    end
+
+else Utilizador cancela
+
+    Utilizador -> Sistema : Cancela eliminação
+    Sistema --> Utilizador : Mantém os detalhes da plantação
+
+end
+
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title SSD - UC13: Registar horta
+
+actor Utilizador
+participant Sistema
+
+autonumber "<b>0'.'</b>"
+
+Utilizador -> Sistema : Solicita registo de horta
+Sistema --> Utilizador : Solicita o nome da horta
+
+loop Enquanto o utilizador preenche o formulário
+
+    Utilizador -> Sistema : Introduz ou altera o nome
+    Sistema --> Utilizador : Atualiza disponibilidade da confirmação
+
+end
+
+Utilizador -> Sistema : Confirma registo
+
+Sistema -> Sistema : Tenta registar a horta\natravés da API da Growstuff
+
+alt Registo bem-sucedido
+
+    Sistema --> Utilizador : Informa sobre o sucesso\ne apresenta lista atualizada de hortas
+
+else Registo não confirmado
+
+    Sistema --> Utilizador : Informa sobre a falha no registo
+
+end
+
+@enduml
