@@ -8,24 +8,30 @@ autonumber "<b>0'.'</b>"
 
 Utilizador -> Sistema : Seleciona horta
 Utilizador -> Sistema : Pede uma criação de plantação
-Sistema --> Utilizador : Pede a identificação do tipo de cultura
-loop While no crop is selected
-    Utilizador -> Sistema : Pesquisa pelo tipo de cultura
-    Sistema --> Utilizador : Mostra as pesquisas correspondentes
+Sistema --> Utilizador : Pede a identificação da cultura
+
+loop Enquanto a cultura não é selecionada
+    Utilizador -> Sistema : Pesquisa uma cultura
+    Sistema --> Utilizador : Apresenta culturas correspondentes\nobtidas através da API da Growstuff
 end
+
 Utilizador -> Sistema : Seleciona o tipo de cultura
-loop Enquanto o utilizador preenche o formulário
+Sistema --> Utilizador : Solicita os dados da plantação
+
+loop Enquanto o utilizador preenche\n o formulário
     Utilizador -> Sistema : Introduz ou altera dados
     Sistema --> Utilizador : Atualiza disponibilidade da confirmação
+
 end
 
 Utilizador -> Sistema : Confirma a criação
-
 Sistema -> Sistema : Tenta registar a plantação na API da Growstuff
 
 alt Registo bem-sucedido
     Sistema --> Utilizador : Informa sobre o sucesso
+
 else Registo falhado
     Sistema --> Utilizador : Informa sobre a falha no registo
+
 end
 @enduml

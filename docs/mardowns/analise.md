@@ -8,29 +8,28 @@ A gestão de uma horta doméstica envolve diferentes culturas, quantidades de pl
 
 ### 1.2. Solução proposta
 
-Desenvolver uma aplicação móvel que permita ao utilizador organizar as suas hortas e gerir plantações associadas a culturas existentes no catálogo da Growstuff. A aplicação permitirá registar, consultar, editar e eliminar plantações e colheitas, acompanhar o progresso temporal das plantações, consultar informações adicionais sobre as culturas e apresentar estatísticas de produção e comparações entre estimativas de desenvolvimento e acontecimentos reais registados.
+Desenvolver uma aplicação móvel que permita ao utilizador gerir as suas hortas, plantações e colheitas, recorrendo ao catálogo de culturas da Growstuff. A aplicação permitirá acompanhar o progresso temporal das plantações, consultar informações adicionais sobre as culturas, analisar estatísticas de produção e comparar estimativas de desenvolvimento com acontecimentos reais registados.
 
 A aplicação será desenvolvida em JavaScript com React Native, seguindo o padrão arquitetural Flux. A comunicação com o backend externo será realizada através da REST API da Growstuff, utilizando HTTPS e JSON:API. A implementação do padrão arquitetural Flux será realizada através da Context API do React, recorrendo aos hooks useContext e useReducer, seguindo a abordagem apresentada no exemplo HooksToDos, disponibilizado na TP13.
 
 ### 1.3. Âmbito
 
-**V1 — Projeto base:** consulta e seleção de hortas existentes; pesquisa e seleção de culturas; CRUD de plantações e colheitas; consulta de informação adicional sobre as culturas; acompanhamento do progresso temporal das plantações; comparação entre estimativas e acontecimentos reais; consulta do histórico e das estatísticas de produção; apresentação gráfica dos dados de colheitas; consulta de uma síntese da atividade de cada horta.
+**V1 — Projeto base:** configuração persistente das credenciais de acesso à Growstuff; CRUD de hortas, plantações e colheitas; pesquisa e seleção de culturas; consulta de informação adicional sobre as culturas; acompanhamento do progresso temporal das plantações; comparação entre estimativas e acontecimentos reais; consulta do histórico e das estatísticas de produção; representação gráfica da produção e consulta de uma síntese interativa da atividade de cada horta.
 
-**V2 — Extensões (se houver tempo):** integração de uma segunda REST API, através do serviço RestDB, para permitir a persistência de informação complementar, nomeadamente nomes personalizados de plantações, registos de regas, medições de altura, gestão individual de plantas e históricos de desenvolvimento. A integração encontra-se sujeita a validação técnica.
+**V2 — Extensões (se houver tempo):** catálogo de culturas existentes na Growstuff; integração de uma segunda REST API, através do serviço RestDB, para permitir a persistência de informação complementar, nomeadamente nomes personalizados de plantações, registos de regas, medições de altura, gestão individual de plantas e históricos de desenvolvimento. A integração encontra-se sujeita a validação técnica.
 
-**V3 — Desenvolvimento futuro:** tradução do catálogo de culturas e pesquisa em português, representação gráfica da disposição física da horta, gestão de vasos e canteiros e recomendações personalizadas de cultivo.
-
+**V3 — Desenvolvimento futuro:** tradução do catálogo de culturas e pesquisa em português e alemão; representação gráfica da disposição física da horta; gestão de vasos e canteiros; recomendações personalizadas de cultivo; transferência de colheitas entre plantações; transferência de plantações entre hortas; adaptação do calendário de colheitas às etapas reais de desenvolvimento.
 ### 1.4. Glossário
 
 | Termo | Equivalente na Growstuff | Definição |
 |---|---|---|
 | Horta | Garden | Espaço destinado ao cultivo de plantas, como um jardim, uma varanda ou um conjunto de vasos. |
 | Cultura | Crop | Produto do cultivo da terra. |
-| Plantação | Planting | Conjunto de vegetais plantados num terreno. (No contexto da aplicação, uma plantação tem de ser constituída por uma ou mais plantas da mesma cultura, independentemente de estas se encontrarem num terreno, canteiro ou vaso.)|
+| Plantação | Planting | Conjunto de vegetais plantados num terreno. (No contexto da aplicação, uma plantação tem de ser constituída por uma ou mais plantas da mesma cultura, independentemente de estas se encontrarem num terreno, canteiro ou vaso.) |
 | Colheita | Harvest | Registo da produção obtida de uma plantação numa determinada data. |
-| Produção acumulada | — | Soma dos pesos de todas as colheitas associadas a uma plantação. |
+| Produção acumulada | — | Soma dos pesos conhecidos de todas as colheitas associadas a uma plantação ou a uma horta.|
 | Progresso temporal | — | Proporção do tempo decorrido relativamente à duração estimada de uma plantação. |
-
+| Membro | Member | Utilizador registado na Growstuff ao qual estão associadas as hortas. |
 
 ## 2. Análise
 
@@ -56,19 +55,19 @@ A aplicação será desenvolvida em JavaScript com React Native, seguindo o padr
 | RF08| O sistema deve permitir registar uma colheita.                                                                                                                           |
 | RF09 | O sistema deve permitir consultar colheitas.                                                                                                         |
 | RF10 | O sistema deve permitir consultar estimativas temporais de desenvolvimento disponibilizadas pela API, quando existentes.                                                                                                                                                     |
-| RF11 | O sistema deve permitir configurar e atualizar o API Token necessário às operações autenticadas.                                                                                                                                                     |
+| RF11 | O sistema deve permitir configurar e alterar as credenciais de acesso à Growstuff, recuperar a configuração de forma persistente e remover o API Token guardado. |
 | RF12 | O sistema deve permitir filtrar as plantações de uma horta pelo seu estado. |
 | RF13 | O sistema deve permitir consultar o progresso temporal de uma plantação. |
 | RF14 | O sistema deve permitir comparar as estimativas de desenvolvimento com as datas dos acontecimentos reais registados. |
-| RF15 | O sistema deve permitir consultar estatísticas de produção de uma plantação. |
-| RF16 | O sistema deve permitir visualizar graficamente a produção individual e acumulada das colheitas. |
+| RF15 | O sistema deve permitir consultar estatísticas de produção de uma plantação ou de uma horta. |
+| RF16 | O sistema deve permitir visualizar graficamente a produção por colheita, por cultura e a evolução da produção acumulada. |
 | RF17 | O sistema deve permitir editar uma colheita. |
 | RF18 | O sistema deve permitir eliminar uma colheita. |
-| RF19 | O sistema deve permitir indicar a conclusão de uma plantação. |
+| RF19 | O sistema deve permitir indicar a conclusão de uma plantação, o respetivo resultado e a sua reativação. |
 | RF20 | O sistema deve permitir consultar uma síntese das plantações e da produção de uma horta. |
-| RF21 | Permitir registar novas hortas. |
-| RF22 | Permitir editar o nome de uma horta existente. |
-| RF23 | Permitir eliminar uma horta existente. |
+| RF21 | O sistema deve permitir registar novas hortas. |
+| RF22 | O sistema deve permitir editar o nome de uma horta existente. |
+| RF23 | O sistema deve permitir eliminar uma horta existente. |
 
 
 ### 2.3. Requisitos não funcionais (RNF)
@@ -76,9 +75,9 @@ A aplicação será desenvolvida em JavaScript com React Native, seguindo o padr
 | ID | Requisito não funcional |
 |---|---|
 | RNF01 | A aplicação deve disponibilizar uma interface simples, intuitiva e consistente, facilitando a consulta de informação e a introdução de dados pelo utilizador. |
-| RNF02| A aplicação deve prevenir a introdução e submissão de dados inválidos. |
+| RNF02 | A aplicação deve prevenir a introdução e submissão de dados inválidos através das restrições da interface gráfica e validar os dados antes do seu envio à API. |
 | RNF03 | A aplicação deve tratar dados inválidos, erros de autenticação e falhas de comunicação, sem confirmar operações cujo sucesso não tenha sido confirmado. |
-| RNF04 | A aplicação deve minimizar os pedidos redundantes às REST APIs, evitando o carregamento desnecessário de informação e reutilizando os dados previamente obtidos quando estes se mantiverem válidos. |
+| RNF04 | A aplicação deve minimizar os pedidos redundantes às REST APIs, evitando o carregamento desnecessário de informação e reutilizando os dados previamente obtidos quando estes se mantiverem válidos. A informação apresentada deve permanecer consistente após operações de criação, atualização ou eliminação de registos. |
 | RNF05 | O código deve ser organizado e as funcionalidades principais devem ser testadas. |
 | RNF06 | A aplicação deve seguir o padrão arquitetural Flux.  |
 | RNF07 | A aplicação deve ser desenvolvida em JavaScript com React Native e explorar as quatro operações CRUD através de uma REST API.  |
@@ -92,14 +91,14 @@ A aplicação será desenvolvida em JavaScript com React Native, seguindo o padr
 |---|---|
 | RN01 | Cada plantação deve estar associada a uma única cultura/variedade do catálogo. É permitido criar várias plantações da mesma cultura. |
 | RN02 | Cada plantação deve pertencer a uma única horta. |
-| RN03 | A quantidade de plantas de uma plantação deve ser um número inteiro compreendido entre 1 e 25, inclusive. |
+| RN03 | Ao registar uma plantação ou alterar a sua quantidade, o número de plantas deve ser um inteiro compreendido entre 1 e 25, inclusive. |
 | RN04 | O utilizador apenas pode modificar ou eliminar recursos para os quais possui autorização. |
 | RN05 | A eliminação de uma plantação implica a eliminação de todas as colheitas associadas. |
 | RN06 | O progresso temporal estimado, quando apresentado sob a forma de percentagem, deve estar compreendido entre 0% e 100%. |
 | RN07 | Ultrapassar a duração prevista de uma plantação não implica a sua conclusão automática. |
 | RN08 | As estimativas de desenvolvimento devem ser distinguidas dos acontecimentos reais registados. |
-| RN09 | A conclusão de uma plantação deve ser indicada pelo utilizador. |
-| RN10 | O peso de uma colheita deve ser superior a 0 kg e inferior ou igual a 100 kg. |
+| RN09 | A conclusão de uma plantação deve ser indicada pelo utilizador, incluindo a data e o resultado da conclusão. A data de conclusão não pode anteceder a data de plantação ou a última colheita registada, nem ser posterior à data atual. A conclusão é reversível.|
+| RN10 | Ao registar uma colheita ou alterar o seu peso, este deve ser superior a 0 kg e inferior ou igual a 100 kg. |
 | RN11 | Uma colheita deve estar associada a uma plantação. A data da colheita deve estar compreendida entre a data de plantação e a data atual, não podendo ser posterior à data de conclusão da plantação, quando existente. Estas restrições devem ser respeitadas também durante a edição dos registos.|
 | RN12 | Quando não existirem dados suficientes para apresentar uma estimativa de desenvolvimento, esta deve ser apresentada como indisponível. |
 | RN13 | Uma plantação não pode estar simultaneamente terminada com sucesso e terminada sem sucesso. |
@@ -107,6 +106,13 @@ A aplicação será desenvolvida em JavaScript com React Native, seguindo o padr
 | RN15 | Apenas podem ser registadas novas colheitas em plantações ativas. |
 | RN16 | O nome de uma horta deve ser único por proprietário, não pode estar vazio e deve possuir um máximo de 255 caracteres. |
 | RN17 | A eliminação de uma horta implica a eliminação de todas as plantações e respetivas colheitas. |
+| RN18 | Os pesos desconhecidos não devem ser considerados iguais a zero no cálculo das estatísticas de produção. Quando existirem colheitas sem peso associado, a produção calculada deve ser identificada como parcial ou indisponível, consoante os dados existentes. |
+
+
+
+**Observação:**
+
+Os registos anteriormente existentes na Growstuff que não respeitem os limites de quantidade ou peso definidos pela aplicação permanecem disponíveis para consulta.
 
 
 ### 2.5. Modelo de domínio
@@ -117,7 +123,10 @@ O modelo de domínio representa os principais conceitos do problema, os seus atr
 
 #### 2.5.1. Tipos enumerados
 
-Devido ao JavaScript não suportar o tipo de variável "*Enumeration*", foi solucionada a opção de criação de classes para contornar esta limitação.
+Os tipos enumerados representam conjuntos finitos de valores admissíveis para determinados atributos do modelo de domínio.
+
+Para simplificar a representação gráfica do modelo, os valores possíveis de cada tipo enumerado encontram-se definidos na
+tabela seguinte.
 
 
 | Tipo enumerado | Valores possíveis |
@@ -127,7 +136,7 @@ Devido ao JavaScript não suportar o tipo de variável "*Enumeration*", foi solu
 | `ExposicaoSolar` | Sol, Meia-sombra, Sombra |
 | `OrigemPlantacao` | Semente, Muda, Estaca, Espontânea, Divisão de raiz, Estolho, Bulbo, Raiz/Tubérculo, Raiz nua, Planta desenvolvida, Enxertia, Mergulhia |
 
-O estado da plantação é um atributo derivado, determinado a partir da data de plantação, da data atual, da data de conclusão e do resultado da conclusão.
+O estado da plantação é um atributo derivado, determinado a partir do resultado da conclusão e da comparação entre a data de plantação e a data atual.
 
 As estatísticas de produção e os indicadores temporais são calculados a partir da informação existente, não sendo necessário armazenar permanentemente os seus valores.
 
@@ -175,9 +184,9 @@ organizados de acordo com as suas áreas funcionais.
 
 Quando nenhuma cultura é encontrada, o sistema apresenta uma lista vazia e permite repetir a pesquisa. Uma pesquisa sem resultados não constitui um erro.
 
-A interface gráfica deverá prevenir a introdução e submissão de dados inválidos através de restrições nos campos de entrada. Independentemente dessas restrições, os dados deverão ser validados antes de serem enviados à API.
+A cultura, a horta, a data de plantação e a quantidade de plantas são informações obrigatórias. As observações, a exposição solar e a origem da plantação são opcionais.    
 
-**Diagramas:** `UC01-CreatePlanting.puml` e `SSD-UC01-CreatePlanting.puml`.
+Em caso de falha na obtenção das culturas, o sistema informa o utilizador de que não foi possível concluir a pesquisa, permitindo uma nova tentativa.
 
 
 ### 3.2. UC02 — Listar plantações
@@ -209,7 +218,7 @@ A interface gráfica deverá prevenir a introdução e submissão de dados invá
 
 **Observações**
 
-Os filtros disponíveis são Todas, Planeadas, Em cultivo, Terminadas com sucesso e Terminadas sem sucesso, sendo Todas o filtro predefinido. O filtro Terminadas inclui as plantações terminadas com e sem sucesso.
+Os filtros disponíveis são Todas, Planeadas, Em cultivo, Terminadas com sucesso e Terminadas sem sucesso, sendo Todas o filtro predefinido.
 
 O utilizador pode alterar o filtro repetidamente.
 
@@ -258,6 +267,8 @@ A inexistência de dados suficientes para apresentar uma estimativa não constit
 
 A última colheita registada não representa necessariamente a última colheita definitiva de uma plantação que ainda se encontra ativa.
 
+O progresso temporal deve ser determinado a partir de informação adequada à duração estimada da plantação, não devendo a duração real de uma plantação terminada ser confundida com a sua duração prevista.
+
 
 ### 3.4. UC04 — Editar plantação
 
@@ -286,6 +297,12 @@ A última colheita registada não representa necessariamente a última colheita 
 8. Falha na atualização da plantação: o sistema informa o utilizador de que não foi possível confirmar o registo das alterações.
 
 **Observações**
+
+O utilizador pode alterar a quantidade de plantas, a data de plantação, as observações, a exposição solar, a origem da plantação e os dados relativos à sua conclusão.
+
+A cultura e a horta associadas à plantação não podem ser alteradas.
+
+O utilizador pode reativar uma plantação anteriormente terminada, removendo a informação relativa à sua conclusão.
 
 O utilizador pode alterar os dados repetidamente antes de confirmar a operação.
 
@@ -365,10 +382,6 @@ O utilizador pode introduzir o peso em gramas ou quilogramas.
 
 O utilizador pode alterar os dados repetidamente antes de confirmar a operação ou abandonar o registo sem guardar os dados.
 
-A introdução e submissão de dados inválidos deverão ser prevenidas através das restrições da interface gráfica, sem dispensar a validação dos dados antes do envio à API.
-
-Após o registo bem-sucedido de uma colheita, as estatísticas de produção e as datas reais de colheita da plantação deverão refletir a nova informação.
-
 O registo de novas colheitas encontra-se indisponível para plantações planeadas ou terminadas. Uma plantação terminada pode ser reativada para permitir o registo de colheitas em falta.
 
 
@@ -400,6 +413,8 @@ O registo de novas colheitas encontra-se indisponível para plantações planead
 6. Falha na obtenção das colheitas: o sistema informa o utilizador de que não foi possível obter os dados.
 
 **Observações**
+
+As estatísticas incluem o número de colheitas, a produção acumulada, a produção média por colheita com peso conhecido e os valores máximo e mínimo dos pesos disponíveis.                                                 
 
 O histórico de colheitas é apresentado por ordem cronológica decrescente.
 
@@ -450,8 +465,6 @@ A plantação e a cultura associadas à colheita não podem ser alteradas.
 
 A edição de colheitas é permitida independentemente do estado da plantação, desde que sejam respeitadas as restrições relativas às datas e ao peso.
 
-Após a atualização bem-sucedida da colheita, as estatísticas de produção e as datas reais de colheita da plantação deverão refletir as alterações efetuadas.
-
 O utilizador pode abandonar a edição sem guardar as alterações.
 
 
@@ -487,8 +500,6 @@ O utilizador pode abandonar a edição sem guardar as alterações.
 A eliminação de uma colheita é irreversível e não implica a eliminação da plantação associada.
 
 A eliminação de colheitas é permitida independentemente do estado da plantação.
-
-Após a eliminação bem-sucedida, as estatísticas de produção e as datas reais de colheita da plantação deverão refletir a informação atualizada.
 
 Caso sejam eliminadas todas as colheitas de uma plantação, o sistema apresenta um histórico vazio.
 
@@ -535,9 +546,11 @@ A criação de contas e a geração de API Tokens são efetuadas exclusivamente 
 
 A configuração é recuperada automaticamente nas utilizações seguintes da aplicação.
 
+A configuração é constituída pelo nome de utilizador, pelo identificador do membro obtido através da API e pelo API Token introduzido pelo utilizador.  
+
 A identificação do membro através do nome de utilizador não permite confirmar a validade ou a titularidade do API Token. Os erros de autenticação e autorização são tratados durante as operações que exigem credenciais.
 
-A remoção do token não implica a eliminação da conta nem a revogação do token na Growstuff.
+A remoção do token não implica a eliminação da conta nem a revogação do token na Growstuff e mantém a identificação do membro configurado, permitindo continuar a consultar os seus dados públicos.
 
 As operações de consulta de informação pública permanecem disponíveis na ausência de um token válido.
 
@@ -627,8 +640,6 @@ O indicador do número de colheitas permite consultar o histórico global de col
 
 As estatísticas são calculadas pela aplicação a partir da totalidade dos registos relevantes.
 
-Os pesos desconhecidos não devem ser considerados iguais a zero. Caso existam registos sem peso, o sistema deverá identificar a produção apresentada como parcial.
-
 O sistema deverá minimizar o número de pedidos à API, reutilizando informação atualizada e recorrendo à consulta conjunta de colheitas.
 
 A inexistência de plantações ou colheitas não constitui um erro.
@@ -666,10 +677,7 @@ O nome da horta é o único dado introduzido pelo utilizador.
 
 O utilizador pode alterar o nome repetidamente antes de confirmar a operação ou abandonar o registo sem guardar o nome.
 
-A   introdução e submissão de um nome inválido deverão ser prevenidas através das restrições da interface gráfica, sem dispensar a validação antes do envio à API.
-
-A nova horta é associada ao titular do API Token utilizado no pedido.
-
+A nova horta é associada ao titular do API Token utilizado no pedido. Caso o proprietário da horta devolvido pela API não corresponda ao membro configurado na aplicação, o sistema informa o utilizador da divergência entre as credenciais.
 
 ### 3.14. UC14 — Editar horta
 
@@ -688,7 +696,7 @@ A nova horta é associada ao titular do API Token utilizado no pedido.
 1. O utilizador solicita a edição de uma horta.
 2. O sistema apresenta o nome atual da horta.
 3. O utilizador altera o nome.
-4. O sistema atualiza a disponibilidade da ação de confirmação de acordo com a validade dos dados e a existência de alterações.
+4. O sistema atualiza a disponibilidade da ação de confirmação de acordo com a validade do nome e a existência de alterações.
 5. O utilizador confirma as alterações.
 6. O sistema tenta atualizar o nome da horta através da API da Growstuff.
 7. O sistema informa o utilizador de que a alteração foi registada com sucesso e apresenta a informação atualizada.
@@ -748,6 +756,39 @@ A eliminação de uma horta não implica a eliminação das credenciais de acess
 Caso seja eliminada a última horta do membro, o sistema apresenta uma lista vazia.
 
 
+### 3.16. Matriz de rastreabilidade
+
+A matriz de rastreabilidade estabelece a correspondência entre os requisitos funcionais e os casos de uso da aplicação, permitindo verificar a cobertura das funcionalidades identificadas durante a análise.
+
+| Requisito | Funcionalidade | Casos de uso |
+|---|---|---|
+| RF01 | Pesquisa e seleção de culturas | UC01 |
+| RF02 | Consulta e seleção de hortas | UC11 |
+| RF03 | Registo de plantações | UC01 |
+| RF04 | Consulta de plantações e respetivos detalhes | UC02, UC03 |
+| RF05 | Edição de plantações | UC04 |
+| RF06 | Eliminação de plantações | UC05 |
+| RF07 | Consulta de informação sobre culturas | UC03 |
+| RF08 | Registo de colheitas | UC06 |
+| RF09 | Consulta do histórico de colheitas | UC07, UC12 |
+| RF10 | Consulta de estimativas temporais | UC03 |
+| RF11 | Configuração e gestão das credenciais de acesso | UC10 |
+| RF12 | Filtragem das plantações por estado | UC02, UC12 |
+| RF13 | Consulta do progresso temporal das plantações | UC03 |
+| RF14 | Comparação entre estimativas e acontecimentos reais | UC03 |
+| RF15 | Consulta de estatísticas de produção | UC07, UC12 |
+| RF16 | Representação gráfica da produção | UC07, UC12 |
+| RF17 | Edição de colheitas | UC08 |
+| RF18 | Eliminação de colheitas | UC09 |
+| RF19 | Conclusão e reativação de plantações | UC04 |
+| RF20 | Consulta da síntese da atividade da horta | UC12 |
+| RF21 | Registo de hortas | UC13 |
+| RF22 | Edição do nome de hortas | UC14 |
+| RF23 | Eliminação de hortas | UC15 |
+
+Todos os requisitos funcionais identificados encontram-se associados a pelo menos um caso de uso, garantindo a sua cobertura ao nível da análise.
+
+
 ## 4. Validação técnica da REST API
 
 Testes manuais realizados através do Windows PowerShell 5.1, utilizando um API Token e uma horta de teste.
@@ -755,46 +796,67 @@ Testes manuais realizados através do Windows PowerShell 5.1, utilizando um API 
 | Operação | Resultado observado |
 |---|---|
 | GET `/api/v1/crops/search?term=tomato` | Catálogo consultado com sucesso. |
+| GET — Paginação da pesquisa de culturas | Identificada uma inconsistência na ligação `links.next`, que remete para o catálogo geral em vez do endpoint de pesquisa. |
+| GET — Paginação manual da pesquisa de culturas | Validada a obtenção da segunda página através da construção explícita do endereço do pedido, contornando a inconsistência identificada em `links.next`. |
+| GET — Consulta pública com token inválido | A API devolveu HTTP 200, confirmando que a consulta pública testada não permite validar o API Token. |
+| GET — Consulta de membro | Validada a obtenção dos dados públicos de um membro através do seu identificador. |
+| GET — Pesquisa por username | Validada a obtenção do identificador do membro através do nome de utilizador. |
+| GET — Hortas por proprietário | Validada a consulta das hortas associadas a um determinado membro. |
+| GET — Consulta individual de horta | Validada a consulta de uma horta existente através do seu identificador. |
+| GET — Plantações por horta | Validada a consulta de plantações através do filtro `garden_id`. |
+| GET `/api/v1/plantings/{id}` | Plantação consultada após criação. |
+| GET `/api/v1/harvests?filter[planting_id]={id}` | Colheitas de uma plantação consultadas com sucesso. |
+| GET — Consulta conjunta de colheitas | Validada a consulta simultânea das colheitas de duas plantações, utilizando identificadores separados por vírgulas no filtro `planting_id`. |
+| GET — Colheitas por proprietário | Validada a consulta das colheitas associadas a um determinado membro, tendo sido obtidos os mesmos registos e o mesmo peso acumulado que na consulta conjunta de plantações. |
 | POST `/api/v1/gardens` | Horta de teste criada com sucesso; autenticação de escrita validada. |
 | POST `/api/v1/plantings` | Plantação de cinco tomateiros Cherry criada com sucesso. |
-| GET `/api/v1/plantings/{id}` | Plantação consultada após criação. |
-| PATCH `/api/v1/plantings/{id}` | Quantidade alterada de cinco para sete plantas. |
-| DELETE `/api/v1/plantings/{id}` | Eliminação validada através dos códigos HTTP 204 e 404 em pedidos de teste. |
 | POST `/api/v1/harvests` | Duas colheitas associadas a uma plantação registadas com sucesso. |
-| GET `/api/v1/harvests?filter[planting_id]={id}` | Colheitas de uma plantação consultadas com sucesso. |
-| PATCH `/api/v1/harvests/{id}` | Peso e data de uma colheita alterados com sucesso. |
-| DELETE `/api/v1/harvests/{id}` | Eliminação individual observada através da atualização dos dados da plantação. |
-| Normalização do peso | O atributo `si-weight` devolve o peso em quilogramas sob a forma de um valor numérico. |
-| Produção acumulada | Soma dos pesos das colheitas validada através do PowerShell. |
-| Atualização das datas de colheita | Atualização automática das datas da primeira e última colheitas após registo, edição e eliminação. |
-| Eliminação em cascata | A eliminação de uma plantação eliminou automaticamente as duas colheitas associadas. |
-| POST e PATCH — Campos opcionais | Validadas a atribuição, alteração e remoção dos valores de `sunniness` e `planted-from`, utilizando as opções testadas. |
+| PATCH — Editar horta | Validada a alteração do nome de uma horta. |
+| PATCH `/api/v1/plantings/{id}` | Quantidade alterada de cinco para sete plantas. |
 | PATCH — Data de plantação futura | A API permite registar uma data de plantação futura e apresenta um progresso de 0%. |
 | PATCH — Conclusão da plantação | Validadas a conclusão com sucesso e a conclusão sem sucesso. |
 | PATCH — Reativação | Validada a reativação de uma plantação terminada. |
 | PATCH — Estados incompatíveis | A atribuição simultânea de `true` a `finished` e `failed` foi rejeitada com HTTP 422. |
 | PATCH — Data de conclusão isolada | A API aceita uma data de conclusão mesmo quando os atributos `finished` e `failed` são falsos. |
-| GET — Plantações por horta | Validada a consulta de plantações através do filtro `garden_id`. |
-| GET — Paginação da pesquisa de culturas | Identificada uma inconsistência na ligação `links.next`, que remete para o catálogo geral em vez do endpoint de pesquisa. |
-| GET — Paginação manual da pesquisa de culturas | Validada a obtenção da segunda página através da construção explícita do endereço do pedido, contornando a inconsistência identificada em `links.next`. |
-| GET — Colheitas por proprietário | Validada a consulta das colheitas associadas a um determinado membro, tendo sido obtidos os mesmos registos e o mesmo peso acumulado que na consulta conjunta de plantações. |
-| POST — Criar horta | Validada a criação de uma horta através da API. |
-| PATCH — Editar horta | Validada a alteração do nome de uma horta. |
+| PATCH `/api/v1/harvests/{id}` | Peso e data de uma colheita alterados com sucesso. |
 | DELETE — Eliminar horta | A API devolveu HTTP 204 após a eliminação da horta. |
 | DELETE — Eliminação em cascata da horta | Confirmada a eliminação da horta, da plantação e da colheita associadas através de pedidos GET posteriores, que devolveram HTTP 404. |
+| DELETE `/api/v1/plantings/{id}` | Eliminação validada através dos códigos HTTP 204 e 404 em pedidos de teste. |
+| DELETE `/api/v1/harvests/{id}` | Eliminação individual observada através da atualização dos dados da plantação. |
+| POST e PATCH — Campos opcionais | Validadas a atribuição, alteração e remoção dos valores de `sunniness` e `planted-from`, utilizando as opções testadas. |
+| Normalização do peso | O atributo `si-weight` devolve o peso em quilogramas sob a forma de um valor numérico. |
+| Produção acumulada | Soma dos pesos das colheitas validada através do PowerShell. |
+| Atualização das datas de colheita | Atualização automática das datas da primeira e última colheitas após registo, edição e eliminação. |
+| Eliminação em cascata | A eliminação de uma plantação eliminou automaticamente as duas colheitas associadas. |
 
 
+Os testes realizados demonstraram o suporte das operações CRUD sobre os recursos `Garden`, `Planting` e `Harvest`.
 
-
-
-Os testes realizados demonstraram o suporte das operações CRUD sobre os recursos `Planting` e `Harvest`.
-
-Foi também validada a eliminação em cascata das colheitas associadas a uma plantação e a atualização automática das datas da primeira e última colheitas.
+Foi validada a eliminação em cascata de hortas, plantações e respetivas colheitas, bem como a atualização automática das datas da primeira e última colheitas após alterações aos registos de colheitas.
 
 As respostas aos pedidos GET e PATCH apresentaram relações com ligações para os recursos associados, enquanto as respostas aos pedidos POST incluíram também identificadores em objetos `data` e, em determinados casos, recursos associados no array `included`. Estas diferenças deverão ser consideradas na implementação.
 
+
+### 4.1. Limitações técnicas identificadas
+
+Durante a validação da REST API da Growstuff foram identificados os seguintes comportamentos relevantes:
+
+- A consulta de informação pública não permite confirmar a validade ou a titularidade do API Token.
+- As ligações de paginação devolvidas pelo endpoint de pesquisa de culturas podem remeter incorretamente para o catálogo geral. Esta situação pode ser contornada através da construção explícita dos endereços dos pedidos.
+- Os atributos `expected-lifespan` e `percentage-grown` podem apresentar comportamentos distintos consoante o estado da plantação.
+- A existência de uma data de conclusão não implica necessariamente que uma plantação esteja identificada pela API como terminada.
+- A consulta conjunta de colheitas foi validada com duas plantações. A paginação dos resultados e a exclusão de registos de outras plantações serão verificadas durante a implementação.
+
+Estes comportamentos deverão ser considerados durante o design e a implementação da aplicação.
+
+
 ## 5. Próximos passos
 
-Falta consolidar os restantes casos de uso e SSDs, finalizar o modelo de domínio e definir o design de Flux a partir dos exemplos disponíveis a partir do Moodle.
+- Analisar os exemplos de implementação disponibilizados no Moodle.
+- Definir a arquitetura da aplicação segundo o padrão Flux.
+- Definir o modelo de dados da aplicação e o seu mapeamento com os recursos da REST API da Growstuff.
+- Elaborar os diagramas de sequência representativos das principais operações.
+- Definir a estrutura de navegação e os componentes da interface gráfica.
+- Implementar e testar incrementalmente as funcionalidades.
 
 **Referências:** enunciado `ProjectReact.pdf`; exemplo de análise e design `TP_SchoolDoc.pdf`; documentação Swagger da Growstuff: https://www.growstuff.org/api-docs/index.html.
